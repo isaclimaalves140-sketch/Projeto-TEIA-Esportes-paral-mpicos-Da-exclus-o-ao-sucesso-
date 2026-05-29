@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depoimentos e História</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background:
+          radial-gradient(circle at center,
+        rgba(102, 154, 212, 0.12) 0%,
+        rgba(64, 79, 129, 0.25) 30%,
+        rgb(41, 52, 82) 100%);
+        overflow: hidden;
+        padding: 30px;
+        
+      }
+
+      .card-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        /* EMPURRA O CARD MAIS PARA A ESQUERDA */
+        margin-right: 100px;
+      }
+
+      .card {
+        position: relative;
+        width: 260px;
+        height: 360px;
+        border-radius: 25px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.4s ease;
+        box-shadow: 0 15px 30px rgba(59, 59, 59, 0.4);
+        z-index: 2;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      .card::before{
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(255,255,255,0.08);
+      filter: blur(80px);
+      z-index: -1;
+      }
+
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s ease;
+      }
+
+      .card h2 {
+        position: absolute;
+        bottom: 18px;
+        left: 18px;
+        color: white;
+        background-color: #222;
+        font-size: 28px;
+        padding:  5px 10px;
+        border-radius: 15px;
+        z-index: 2;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        transition: 0.5s ease;
+      }
+
+      .card:hover .overlay {
+        opacity: 1;
+      }
+
+      .links {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 2;
+      }
+
+      .links a {
+        text-decoration: none;
+        color: white;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 12px 28px;
+        border-radius: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        backdrop-filter: blur(8px);
+
+        opacity: 0;
+        transform: translateY(20px);
+
+        transition: all 0.5s ease;
+      }
+
+      .card:hover .links a {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .links a:hover {
+        background: white;
+        color: black;
+        transform: scale(1.08);
+      }
+
+      .side-panel {
+        width: 0px;
+        height: 340px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 0 24px 24px 0;
+        overflow: hidden;
+        transition: 0.4s ease;
+        margin-left: -20px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .panel-content {
+        opacity: 0;
+        padding: 30px;
+        transition: 0.3s ease;
+        transition-delay: 0.15s;
+        min-width: 370px;
+      }
+
+      .card-wrapper.active .side-panel {
+        width: 480px;
+      }
+
+      .card-wrapper.active .panel-content {
+        opacity: 1;
+      }
+
+      .panel-content h1 {
+        margin-bottom: 15px;
+        color: #222;
+      }
+
+      .panel-content p {
+        color: #555;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card-wrapper" id="wrapper">
+
+      <div class="card" id="card">
+        <img
+          src="Captura-de-tela-gevanildo.png"
+          alt="Gevanildo Lima"
+        />
+
+        <h2>Gevanildo Lima</h2>
+
+        <div class="overlay"></div>
+
+        <div class="links">
+          <a class="depoimentos" href="Gevanildo.html">
+            Depoimentos
+          </a>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-content">
+          <h1>Gevanildo da Silva Lima</h1>
+
+          <p>
+            Nasceu em 1979, na cidade de Pindoretama-CE. Em 2006, decidiu focar no atletismo como especialidade, atualmente é presidente da <b>Associação Multiesportiva Ema (AME)</b>.
+            Formado no curso de Licenciatura Plena de Educação Física depois concluiu o Curso de Gestão Esportiva com Ênfase em Treinamento Desportivo. Hoje ele é Graduado e Pos-Graduado.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      const wrapper = document.getElementById("wrapper");
+
+      wrapper.addEventListener("click", () => {
+        wrapper.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
